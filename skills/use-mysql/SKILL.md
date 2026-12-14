@@ -1,14 +1,14 @@
 ---
 name: use-mysql
-description: "当需要用 use-mysql 封装 SQLModel/SQLAlchemy MySQL 访问、使用 MysqlStore 增删改查、管理连接生命周期和 Session 事务，或在 FastAPI 应用中接入 MySQL 时使用；覆盖 MysqlStore、useMysql、Model、Field 的当前 main API 与常见坑。"
+description: "当需要用 use-mysql 封装 SQLModel/SQLAlchemy MySQL 访问、使用 MysqlStore 增删改查、管理连接生命周期和 Session 事务，或在 FastAPI 应用中接入 MySQL 时使用；覆盖 MysqlStore、useMysql、Model、Field 的 0.1.0 API 与常见坑。"
 ---
 
 <!-- 可复用模板：保留下面 10 个二级标题，替换包名、版本、API 事实与示例即可。 -->
 
 # use-mysql
 
-基准版本：**use-mysql 当前 `main`**（commit `e73a081`，`pyproject.toml` 仍是 `0.0.5`）。Python 下限 **3.11**。
-本文件以当前仓库 `src/use_mysql/__init__.py`、`pyproject.toml`、README 和 `tests/test_mysql_store.py` 为准。**PyPI 上的 0.0.5 与当前 main 不是同一元数据/功能集合**，差异见 Version & compatibility。
+基准版本：**use-mysql 0.1.0**（`pyproject.toml` 为 `0.1.0`，tag `0.1.0` 指向 commit `aae8406`，与 PyPI 0.1.0 的元数据和功能集合一致）。Python 下限 **3.11**。
+本文件以仓库 `src/use_mysql/__init__.py`、`pyproject.toml`、README 和 `tests/test_mysql_store.py` 为准，描述的就是 0.1.0 发布版本身：`pip install use-mysql` 装到的 0.1.0 与本文 API 一致，包括 `create_many`。
 
 ## When to use / When not to use
 
@@ -30,17 +30,17 @@ description: "当需要用 use-mysql 封装 SQLModel/SQLAlchemy MySQL 访问、�
 ## Install & prerequisites
 
 ```bash
-# shell：安装当前 main；运行时依赖只有 pymysql 和 sqlmodel
-pip install "use-mysql @ git+https://github.com/use-py/use-mysql.git"
+# shell：安装 PyPI 0.1.0；运行时依赖只有 pymysql 和 sqlmodel
+pip install use-mysql
 ```
 
-如需安装 PyPI 发布版，改用 `pip install use-mysql`。如需固定源码版本，可在 Git URL 后追加 `@<commit>`。
+需要从源码安装时可用 `pip install "use-mysql @ git+https://github.com/use-py/use-mysql.git"`；当前 main 与 0.1.0 一致，如需固定版本可在 Git URL 后追加 `@0.1.0` 或具体 commit。
 
-预期：`pip show use-mysql` 显示 `0.0.5`。当前 main 的运行时依赖是 `pymysql>=1.1.2`、`sqlmodel>=0.0.29`；仓库测试依赖在 PEP 735 的 `test` dependency group 里，不会随普通安装带入。
+预期：`pip show use-mysql` 显示 `0.1.0`。运行时依赖是 `pymysql>=1.1.2`、`sqlmodel>=0.0.29`；仓库测试依赖在 PEP 735 的 `test` dependency group 里，不会随普通安装带入。
 
 前置条件：
 
-- 当前 main 要求 Python `>=3.11`；CI 覆盖 3.11 和 3.12。
+- 0.1.0 要求 Python `>=3.11`；CI 覆盖 3.11 和 3.12。
 - 生产连接需要一个可访问的 MySQL 服务，并使用 `mysql+pymysql://...` URL。
 - `generate_schemas=True` 会对 `SQLModel.metadata` 里已注册的全部表执行 `create_all`；它不是迁移工具。
 - FastAPI 不是本包依赖；只有使用 FastAPI 示例时才额外安装 `fastapi`。
@@ -345,7 +345,7 @@ store.shutdown()
 10. **pool 参数属于 SQLAlchemy**：`pool_size`、`max_overflow`、`pool_timeout` 只适用于对应池实现；SQLite 内存连接通常不能照抄这组 MySQL 池参数。
 11. **URL 里的凭据要转义**：密码中的 `@`、`/`、`:` 等字符需要 URL 编码；日志和错误中可能出现 engine URL 时注意凭据脱敏。
 12. **`__exit__` 不改业务结果**：context manager 退出时执行 `shutdown()` 并吞掉它的异常；但函数体抛出的异常仍会继续向外抛。
-13. **版本边界比包名重要**：PyPI 0.0.5 没有 `create_many`；如果示例报 `AttributeError`，确认安装的是当前 main，而不是旧发布 wheel。
+13. **确认装的是 0.1.0**：`create_many` 从 0.1.0 起才有，PyPI 0.0.5 没有；如果示例报 `AttributeError`，先用 `pip show use-mysql` 确认版本。
 
 ## Validation
 
@@ -395,7 +395,7 @@ print("installed version:", version("use-mysql"))
 
 ```text
 public API OK: 4 names
-installed version: 0.0.5
+installed version: 0.1.0
 ```
 
 离线行为验收（不要假设有真实 MySQL）：
@@ -411,10 +411,8 @@ installed version: 0.0.5
 
 ## Version & compatibility
 
-- **当前 main 基准**：`0.0.5`（`pyproject.toml`），commit `e73a081`；`Requires-Python >=3.11`；classifiers 覆盖 3.11/3.12；CI 覆盖 3.11/3.12。
-- **PyPI 0.0.5 元数据**：wheel/sdist 的 `Requires-Python >=3.8`，与当前 main 的 `>=3.11` 不一致。
-- **PyPI 0.0.5 功能差异**：对比 tag `0.0.5`，当前 main 新增 `MysqlStore.create_many`。本文件展示的是当前 main；直接安装 PyPI 0.0.5 时该方法不存在。
-- **运行时依赖**：当前 main 与 PyPI 0.0.5 都是 `pymysql>=1.1.2`、`sqlmodel>=0.0.29`；当前本地验证使用 sqlmodel 0.0.29、SQLAlchemy 2.0.45、PyMySQL 1.1.2。
-- **Python 边界**：旧发布 wheel 声称 3.8 可用，但当前 main 已明确抬到 3.11。新代码应按 `>=3.11` 验收；不要依赖 PyPI 元数据里的旧 Python 下限。
-- **版本约束建议**：安装当前 main 时按 commit 固定；等待包含 `create_many` 和新 Python 下限的新版本发布后，再建议精确的 PyPI range。
+- **当前版本**：`0.1.0`（`pyproject.toml`），tag `0.1.0` 指向 commit `aae8406`；main 与该 tag 内容一致，PyPI 0.1.0 的 wheel/sdist 元数据与仓库一致。
+- **Python**：`Requires-Python >=3.11`；classifiers 与 CI 覆盖 3.11/3.12，PyPI 0.1.0 的元数据同样是 `>=3.11`。更早的 0.0.x 曾声明 `>=3.8`，升级时不要沿用旧下限。
+- **运行时依赖**：`pymysql>=1.1.2`、`sqlmodel>=0.0.29`，PyPI 0.1.0 的 `Requires-Dist` 与此一致；本地验证使用 sqlmodel 0.0.29、SQLAlchemy 2.0.45、PyMySQL 1.1.2。
+- **版本约束建议**：按 `use-mysql>=0.1.0` 安装即可获得本文全部 API；需要复现实验环境时用 `use-mysql==0.1.0`。
 - **打包边界**：wheel 只包含 `use_mysql/` 包；`skills/use-mysql/SKILL.md` 是仓库文档，不会进入 wheel。
