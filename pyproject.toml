@@ -1,12 +1,14 @@
 [project]
 name = "use-mysql"
-version = "0.0.5"
+version = "0.1.0"
 description = "A simple MySQL client for Python"
 readme = "README.md"
 requires-python = ">=3.11"
+license = { text = "MIT" }
 classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
 ]
 authors = [{ name = "miclon", email = "jcnd@163.com" }]
 dependencies = [
