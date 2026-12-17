@@ -1,14 +1,14 @@
 ---
 name: use-mysql
-description: "当需要用 use-mysql 封装 SQLModel/SQLAlchemy MySQL 访问、使用 MysqlStore 增删改查、管理连接生命周期和 Session 事务，或在 FastAPI 应用中接入 MySQL 时使用；覆盖 MysqlStore、useMysql、Model、Field 的 0.1.0 API 与常见坑。"
+description: "当需要用 use-mysql 封装 SQLModel/SQLAlchemy MySQL 访问、使用 MysqlStore 增删改查、管理连接生命周期和 Session 事务，或在 FastAPI 应用中接入 MySQL 时使用；覆盖 MysqlStore、useMysql、Model、Field 的 0.1.1 API 与常见坑。"
 ---
 
 <!-- 可复用模板：保留下面 10 个二级标题，替换包名、版本、API 事实与示例即可。 -->
 
 # use-mysql
 
-基准版本：**use-mysql 0.1.0**（`pyproject.toml` 为 `0.1.0`，tag `0.1.0` 指向 commit `aae8406`，与 PyPI 0.1.0 的元数据和功能集合一致）。Python 下限 **3.11**。
-本文件以仓库 `src/use_mysql/__init__.py`、`pyproject.toml`、README 和 `tests/test_mysql_store.py` 为准，描述的就是 0.1.0 发布版本身：`pip install use-mysql` 装到的 0.1.0 与本文 API 一致，包括 `create_many`。
+基准版本：**use-mysql 0.1.1**（`pyproject.toml` 为 `0.1.1`，tag `0.1.1` 指向 commit `24a0dbd`，与 PyPI 0.1.1 的元数据和功能集合一致）。Python 下限 **3.11**。
+本文件以仓库 `src/use_mysql/__init__.py`、`pyproject.toml`、README 和 `tests/test_mysql_store.py` 为准，描述的就是 0.1.1 发布版本身：`pip install use-mysql` 装到的 0.1.1 与本文 API 一致，包括 `create_many`。
 
 ## When to use / When not to use
 
@@ -30,17 +30,17 @@ description: "当需要用 use-mysql 封装 SQLModel/SQLAlchemy MySQL 访问、�
 ## Install & prerequisites
 
 ```bash
-# shell：安装 PyPI 0.1.0；运行时依赖只有 pymysql 和 sqlmodel
+# shell：安装 PyPI 0.1.1；运行时依赖只有 pymysql 和 sqlmodel
 pip install use-mysql
 ```
 
-需要从源码安装时可用 `pip install "use-mysql @ git+https://github.com/use-py/use-mysql.git"`；当前 main 与 0.1.0 一致，如需固定版本可在 Git URL 后追加 `@0.1.0` 或具体 commit。
+需要从源码安装时可用 `pip install "use-mysql @ git+https://github.com/use-py/use-mysql.git"`；当前 main 与 0.1.1 一致，如需固定版本可在 Git URL 后追加 `@0.1.1` 或具体 commit。
 
-预期：`pip show use-mysql` 显示 `0.1.0`。运行时依赖是 `pymysql>=1.1.2`、`sqlmodel>=0.0.29`；仓库测试依赖在 PEP 735 的 `test` dependency group 里，不会随普通安装带入。
+预期：`pip show use-mysql` 显示 `0.1.1`。运行时依赖是 `pymysql>=1.1.2`、`sqlmodel>=0.0.29`；仓库测试依赖在 PEP 735 的 `test` dependency group 里，不会随普通安装带入。
 
 前置条件：
 
-- 0.1.0 要求 Python `>=3.11`；CI 覆盖 3.11 和 3.12。
+- 0.1.1 要求 Python `>=3.11`；CI 覆盖 3.11 和 3.12。
 - 生产连接需要一个可访问的 MySQL 服务，并使用 `mysql+pymysql://...` URL。
 - `generate_schemas=True` 会对 `SQLModel.metadata` 里已注册的全部表执行 `create_all`；它不是迁移工具。
 - FastAPI 不是本包依赖；只有使用 FastAPI 示例时才额外安装 `fastapi`。
@@ -345,7 +345,7 @@ store.shutdown()
 10. **pool 参数属于 SQLAlchemy**：`pool_size`、`max_overflow`、`pool_timeout` 只适用于对应池实现；SQLite 内存连接通常不能照抄这组 MySQL 池参数。
 11. **URL 里的凭据要转义**：密码中的 `@`、`/`、`:` 等字符需要 URL 编码；日志和错误中可能出现 engine URL 时注意凭据脱敏。
 12. **`__exit__` 不改业务结果**：context manager 退出时执行 `shutdown()` 并吞掉它的异常；但函数体抛出的异常仍会继续向外抛。
-13. **确认装的是 0.1.0**：`create_many` 从 0.1.0 起才有，PyPI 0.0.5 没有；如果示例报 `AttributeError`，先用 `pip show use-mysql` 确认版本。
+13. **确认装的是 0.1.1**：`create_many` 从 0.1.0 起才有，PyPI 0.0.5 没有；如果示例报 `AttributeError`，先用 `pip show use-mysql` 确认版本。
 
 ## Validation
 
@@ -395,7 +395,7 @@ print("installed version:", version("use-mysql"))
 
 ```text
 public API OK: 4 names
-installed version: 0.1.0
+installed version: 0.1.1
 ```
 
 离线行为验收（不要假设有真实 MySQL）：
@@ -411,8 +411,8 @@ installed version: 0.1.0
 
 ## Version & compatibility
 
-- **当前版本**：`0.1.0`（`pyproject.toml`），tag `0.1.0` 指向 commit `aae8406`；main 与该 tag 内容一致，PyPI 0.1.0 的 wheel/sdist 元数据与仓库一致。
-- **Python**：`Requires-Python >=3.11`；classifiers 与 CI 覆盖 3.11/3.12，PyPI 0.1.0 的元数据同样是 `>=3.11`。更早的 0.0.x 曾声明 `>=3.8`，升级时不要沿用旧下限。
-- **运行时依赖**：`pymysql>=1.1.2`、`sqlmodel>=0.0.29`，PyPI 0.1.0 的 `Requires-Dist` 与此一致；本地验证使用 sqlmodel 0.0.29、SQLAlchemy 2.0.45、PyMySQL 1.1.2。
-- **版本约束建议**：按 `use-mysql>=0.1.0` 安装即可获得本文全部 API；需要复现实验环境时用 `use-mysql==0.1.0`。
+- **当前版本**：`0.1.1`（`pyproject.toml`），tag `0.1.1` 指向 commit `24a0dbd`；main 与该 tag 内容一致，PyPI 0.1.1 的 wheel/sdist 元数据与仓库一致。0.1.1 相对 0.1.0 只修 `__version__`（改为从包元数据读取，兜底 `0.0.0`，不进 `__all__`），API 未变。
+- **Python**：`Requires-Python >=3.11`；classifiers 与 CI 覆盖 3.11/3.12，PyPI 0.1.1 的元数据同样是 `>=3.11`。更早的 0.0.x 曾声明 `>=3.8`，升级时不要沿用旧下限。
+- **运行时依赖**：`pymysql>=1.1.2`、`sqlmodel>=0.0.29`，PyPI 0.1.1 的 `Requires-Dist` 与此一致；本地验证使用 sqlmodel 0.0.29、SQLAlchemy 2.0.45、PyMySQL 1.1.2。
+- **版本约束建议**：按 `use-mysql>=0.1.1` 安装即可获得本文全部 API；需要复现实验环境时用 `use-mysql==0.1.1`。
 - **打包边界**：wheel 只包含 `use_mysql/` 包；`skills/use-mysql/SKILL.md` 是仓库文档，不会进入 wheel。
