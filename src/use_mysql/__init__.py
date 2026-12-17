@@ -1,3 +1,11 @@
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _version
+
+try:
+    __version__ = _version("use-mysql")
+except PackageNotFoundError:
+    __version__ = "0.0.0"
+
 from typing import Any, Dict, Iterable, List, Optional, Type, TypeVar
 
 from sqlmodel import Field, Session, SQLModel, create_engine, select
